@@ -61,9 +61,6 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 
 <!-- Ускорение загрузки шрифтов -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
   /* ФИКС ЦИФРЫ 1 */
   @font-face {
@@ -800,7 +797,12 @@ dialog{padding:26px 20px}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
-<style>body:has(.mobile-menu.active) #cookie-banner{visibility:hidden}.burger{height:44px;padding:12px 0}.mobile-menu .close-btn{width:44px;height:44px}.hero-photo{isolation:isolate}#calculator #lengths label small{white-space:nowrap}#typeModal .type-details{display:block}#typeModal h4{margin-right:32px}@media(max-width:400px){.hero-actions{flex-direction:row}.hero-actions .btn{font-size:10px;padding:10px 6px}.nav>.btn{font-size:10px}.quicktotal{font-size:14px}}</style></head>
+<style>body:has(.mobile-menu.active) #cookie-banner{visibility:hidden}.burger{height:44px;padding:12px 0}.mobile-menu .close-btn{width:44px;height:44px}.hero-photo{isolation:isolate}#calculator #lengths label small{white-space:nowrap}#typeModal .type-details{display:block}#typeModal h4{margin-right:32px}@media(max-width:400px){.hero-actions{flex-direction:row}.hero-actions .btn{font-size:10px;padding:10px 6px}.nav>.btn{font-size:10px}.quicktotal{font-size:14px}}</style><style>@font-face{font-family:'Jost';font-style:normal;font-weight:100 900;font-display:swap;src:url('./fonts/Jost.ttf') format('truetype')}
+@font-face{font-family:'Jost';font-style:italic;font-weight:100 900;font-display:swap;src:url('./fonts/Jost-Italic.ttf') format('truetype')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url('./fonts/CormorantGaramond.ttf') format('truetype')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url('./fonts/CormorantGaramond-Italic.ttf') format('truetype')}
+#cookie-status{display:block;font:500 19px/1.35 Jost,sans-serif;margin-bottom:4px}#cookie-banner{color:#39291f;max-height:80dvh;overflow:auto}#cookie-banner .cookie-text{font-size:14px}#cookie-banner .cookie-btn{flex:1;background:#fffaf4;color:#39291f;border:1px solid #81664e;letter-spacing:.02em;font:400 15px Jost,sans-serif;padding:10px 16px}#cookie-banner .cookie-btn:hover{color:white;background:#39291f}#cookie-banner .cookie-buttons{gap:9px}#preferences{background:none;border:none;text-decoration:underline;font-size:14px;padding:12px}footer .small a{font-size:14px}#cookie-banner :focus-visible{outline:2px solid #996839}@media(max-width:740px){#cookie-banner{flex-direction:column;align-items:stretch}#cookie-banner .cookie-btn{padding:10px 6px}}</style>
+</head>
 <body id="top">
 <a class="skip" href="#main">К содержанию</a>
 <div class="mobile-menu" role="navigation" aria-label="Меню сайта" id="mobileMenu" onclick="if(event.target.closest('a'))closeMobileMenu()"><div class="mobile-menu-header"><img src="https://lekeratin.com/logo.png" alt="LE'KERATIN"><button aria-label="Закрыть меню" class="close-btn" onclick="closeMobileMenu()">×</button></div>
@@ -953,13 +955,13 @@ dialog{padding:26px 20px}
     </div></section><section id="calculator"><div class="container">
 <span class="eyebrow">Узнай стоимость</span><h2>Калькулятор</h2>
 <p>Выбери процедуру, длину и густоту волос. Сумма обновится сразу.</p>
-<a class="quicktotal" href="#summary">Твоя цена <span id="mini"></span> ↓</a><div class="estimate-grid"><form id="choices">
+<a class="quicktotal" href="#summary">Твоя цена <span id="mini"></span> ↓</a><div class="estimate-grid"><form id="choices" class="ym-disable-keys">
 <fieldset><legend><i>01</i>Процедура</legend><div class="pick" id="services"></div></fieldset>
 <fieldset id="lengthGroup"><legend><i>02</i>Длина волос</legend><p>Выбери длину по самой длинной пряди волос.</p><div class="pick" id="lengths"></div></fieldset>
 <fieldset><legend><i>03</i>Густота</legend><p>Собери хвост на затылке и измерь его обхват сантиметровой лентой.</p><div class="pick" id="density"></div></fieldset>
 <fieldset><legend><i>04</i>Дополнительно</legend><p>Можно выбрать несколько услуг.</p><div id="addons"></div></fieldset>
 </form>
-<aside class="sum" id="summary"><span class="eyebrow">Твоя цена</span><output aria-live="polite" id="amount"></output><div id="lines"></div><a class="btn" href="#contacts">Записаться</a><a class="mailquote" id="sendQuote" href="mailto:lekeratin26@mail.ru">Отправить расчёт по почте ↗</a><p>Это предварительный расчёт. Точную цену назову после осмотра волос и замера густоты.</p><button type="reset" form="choices">Сбросить выбор</button></aside>
+<aside class="sum" id="summary"><span class="eyebrow">Твоя цена</span><output aria-live="polite" id="amount"></output><div id="lines"></div><a class="btn" href="#contacts">Записаться</a><a class="mailquote ym-disable-tracklink" id="sendQuote" href="mailto:lekeratin26@mail.ru">Отправить расчёт по почте ↗</a><p>Это предварительный расчёт. Точную цену назову после осмотра волос и замера густоты.</p><button type="reset" form="choices">Сбросить выбор</button></aside>
 </div></div></section><script>
 (()=>{
 const el=id=>document.getElementById(id), money=n=>n.toLocaleString('ru-RU')+' ₽';
@@ -1213,21 +1215,12 @@ el('choices').onchange=update;el('choices').onreset=()=>setTimeout(update);updat
 </section></main><footer>
   <img src="https://lekeratin.com/logo.png?v=1" alt="LE'KERATIN">
   <p>Кератиновое выпрямление · Мурино · Санкт-Петербург</p>
-  <p class="small" style="margin-top: 10px; font-size: 11px;">© 2026 LE'KERATIN. <a href="https://lekeratin.com/privacy.html" style="text-decoration: underline; color: var(--text-muted);">Политика конфиденциальности</a></p>
-<a href="#top" class="up">Наверх ↑</a></footer><div id="cookie-banner" class="cookie-banner" style="display: none;">
-    <div class="cookie-text">
-        Разрешить аналитические cookie? Выбор сохранится в этом браузере.
-        Подробнее — в <a href="https://lekeratin.com/privacy.html">политике конфиденциальности</a>.
-    </div>
-    <div class="cookie-buttons">
-        <button id="accept-cookies" class="cookie-btn">ПРИНЯТЬ</button>
-        <button id="decline-cookies" class="cookie-btn">ОТКЛОНИТЬ</button>
-    </div>
-</div>
-
-<!-- ============================================================
-     СКРИПТЫ
-     ============================================================ -->
+  <p class="small" style="margin-top: 10px; font-size: 11px;">© 2026 LE'KERATIN. <a href="./privacy.html" style="text-decoration: underline; color: var(--text-muted);">Политика конфиденциальности</a></p>
+<button type="button" id="preferences">Настройки cookie</button> · <a href="./cookies.html">О cookie</a> · <a href="./consent.html">Согласие на аналитику</a><br><a href="#top" class="up">Наверх ↑</a></footer><div id="cookie-banner" class="cookie-banner" role="region" aria-labelledby="cookie-status" style="display:none">
+<div class="cookie-text"><strong id="cookie-status">Настройки cookie</strong>
+Разрешить Яндекс Метрике использовать cookie и Вебвизор для анализа посещений и записи действий на странице? При отказе сайт и калькулятор продолжат работать.
+<a href="./consent.html" target="_blank" rel="noopener">Текст согласия</a> · <a href="./cookies.html" target="_blank" rel="noopener">О cookie</a></div>
+<div class="cookie-buttons"><button id="decline-cookies" class="cookie-btn">Отказаться</button><button id="accept-cookies" class="cookie-btn">Разрешить</button></div></div>
 <dialog id="viewer" aria-label="Просмотр работ"><div class="viewbar"><span id="position"></span><button aria-label="Закрыть" onclick="byId('viewer').close()">×</button></div>
 <div id="frame"></div><div class="viewtools"><button aria-label="Предыдущая работа" onclick="move(-1)">←</button><div class="switch"><button data-tab="before">До</button><button data-tab="after">После</button><button data-tab="video">Видео</button></div><button aria-label="Следующая работа" onclick="move(1)">→</button></div></dialog>
 <dialog id="typeModal" aria-labelledby="modalTitle"><button class="type-modal-close" aria-label="Закрыть" onclick="closeTypeModal()">×</button><h4 id="modalTitle"></h4><span class="type-effect" id="modalEffect"></span><p id="modalDesc"></p><div class="type-details" id="modalDetails"></div><a class="btn" id="chooseType" href="#calculator">Рассчитать цену</a></dialog><script>const byId=id=>document.getElementById(id);
@@ -1297,10 +1290,6 @@ function highlight(){
  navItems.forEach(a=>a.classList.toggle('selected',a===active))
 }
 window.addEventListener('scroll',highlight,{passive:true});highlight();
-const banner=byId('cookie-banner');
-try{if(!localStorage.getItem('cookieConsent'))banner.style.display='flex'}catch{banner.style.display='flex'}
-for(const [id,value] of [['accept-cookies','accepted'],['decline-cookies','declined']])byId(id).onclick=()=>{banner.style.display='none';try{localStorage.setItem('cookieConsent',value)}catch{}};
-
 menu.addEventListener('keydown',e=>{
  if(e.key!=='Tab')return;
  const first=menu.querySelector('button'),last=menu.lastElementChild;
@@ -1361,7 +1350,66 @@ matchMedia('(min-width:993px)').addEventListener('change',e=>{if(e.matches&&menu
     }
   });
 })();
+</script><script>(()=>{
+const key='lekeratin.analytics.v1', ttl=180*86400000;
+const banner=document.getElementById('cookie-banner'),settings=document.getElementById('preferences');
+let loaded=false,timer;
+const read=()=>{try{const v=JSON.parse(localStorage.getItem(key));if(v&&typeof v.allow==='boolean'&&Number.isFinite(v.at)&&v.at<=Date.now()&&Date.now()-v.at<ttl)return v}catch{}return null};
+function show(){
+ const current=read();
+ document.getElementById('cookie-status').textContent=current?(current.allow?'Аналитика разрешена':'Аналитика отключена'):'Настройки cookie';
+ banner.style.display='flex';
+}
+function clean(){
+ try{
+ for(const name of document.cookie.split(';').map(s=>s.split('=')[0].trim()).filter(s=>/^_ym_[a-z0-9_]+$/i.test(s))){
+ for(const suffix of ['','; Domain=lekeratin.com'])document.cookie=name+'=; Max-Age=0; Path=/'+suffix;
+ }
+ for(const k of Object.keys(localStorage))if(k.startsWith('_ym'))localStorage.removeItem(k);
+ }catch{}
+}
+function start(){
+ if(loaded||location.protocol!=='https:'||!['lekeratin.com','www.lekeratin.com'].includes(location.hostname))return;
+ loaded=true;
+ const id=115140126;
+ window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};
+ window.ym.l=Date.now();
+ const tag=document.createElement('script');
+ tag.async=true;tag.src='https://mc.yandex.ru/metrika/tag.js?id='+id;
+ document.head.appendChild(tag);
+ window.ym(id,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer.split(/[?#]/)[0],url:location.origin+location.pathname,accurateTrackBounce:true,trackLinks:true});
+}
+function sync(){
+ clearTimeout(timer);
+ const choice=read();
+ if(!choice?.allow){
+  clean();
+  if(loaded){location.reload();return}
+ }else start();
+ if(!choice){show();return}
+ banner.style.display='none';
+ timer=setTimeout(sync,Math.min(86400000,ttl-(Date.now()-choice.at)+10))
+}
+function choose(allow){
+ try{localStorage.setItem(key,JSON.stringify({allow,at:Date.now()}))}
+ catch{
+ if(loaded){clean();location.reload();return}
+ banner.style.display='none';return
+ }
+ sync();
+}
+try{localStorage.removeItem('cookieConsent')}catch{}
+settings.onclick=()=>{show();document.getElementById('decline-cookies').focus({preventScroll:true})};
+document.getElementById('accept-cookies').onclick=()=>choose(true);
+document.getElementById('decline-cookies').onclick=()=>choose(false);
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null)sync()});
+window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!read()&&loaded)sync()});
+sync();
+if(location.hash==='#preferences')settings.click();
+})();
 </script></body></html>
+
 
 
 
